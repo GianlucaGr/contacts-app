@@ -14,7 +14,7 @@ class Contact:
                 Contact.id_count = id + 1
     
     def __repr__(self):
-        return f"{self.id} - {self.name}"
+        return f"{self.id} - {self.name} - {self.phone}"
 
     def to_dict(self)-> dict:
         return{

@@ -38,14 +38,46 @@ def after_entry(option:int,contact_list:list):
         contact_list.append(person)
         print("\nCONTACT CORRECTLY SAVED!")
             
-    if option == 2:
+    elif option == 2:
         print("\nContacts\n")
         show_contacts(contact_list)
         
-    if option == 3:
+    elif option == 3:
         edit_id = valid_int("\nEnter the id contact to edit:")
         edit_contact(contact_list,edit_id)
+        
+    elif option == 4:
+        inp = input("\nEnter a name or a phone to search: ")
+        find_contact(inp,contact_list)
+    
+    elif option == 5:
+        show_contacts(contact_list)
+        inp = valid_int("Choose the contact id to delete: ")
+        delete_contact(inp,contact_list)
+        
+    else:
+        exit()
 
+def delete_contact(id,contacts):
+    for c in contacts:
+        if c.id == id:
+            contacts.remove(c)
+            print(f"THE CONTACT {c.name} WAS REMOVED")
+            return
+    print("THE CONTACT IS NOT FOUND")
+def find_contact(word:str, contacts:list):
+    results =[]    
+    for c in contacts:
+        if word.isdigit():
+            if str(c.phone).startswith(word):
+                results.append(c)
+        elif c.name.lower().startswith(word):
+            results.append(c)
+    if results == []:
+        print("NO RESULTS")
+    else:
+        print("\nResults: ")
+        show_contacts(results)
 def edit_contact(contacts:list,edit_id:int):
     for c in contacts:
         if c.id == edit_id:
